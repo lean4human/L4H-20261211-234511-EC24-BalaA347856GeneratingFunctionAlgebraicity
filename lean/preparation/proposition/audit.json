@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero all factorials and both Gamma factors are one. The first odd index has coefficient twenty.",
+      "clause": "gamma-coefficients",
+      "conclusion": "The value produced by the coefficient function is exactly the source fractional factorial ratio after expanding both fractional factorials.",
+      "definitions": "The two natural factorial factors in the denominator multiply before division. The Gamma arguments are one plus half the index and one plus three halves of the index.",
+      "dependencies": "Mathlib supplies natural factorials, real Gamma, and the canonical coercions from natural numbers to reals.",
+      "hypotheses": "The index is a natural number. Consequently the factorials use natural arguments and both real Gamma arguments are at least one.",
+      "nonvacuity": "The natural factorials are positive and the real Gamma function is positive on positive arguments, so both divisions have nonzero denominators.",
+      "quantifiers": "The coefficient construction binds each natural index and defines the sequence at every such index.",
+      "scope_and_credit": "The factorial ratio and the fractional factorial convention come from the heading and Comments of Peter Bala’s OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is present, and degrees one and two lie in the same index domain as all later odd and even degrees.",
+      "clause": "formal-series",
+      "conclusion": "The variable A in the target denotes the full series to which the source algebraicity conjecture applies.",
+      "definitions": "The ordinary generating series has the defining sequence as its coefficients, starting at the constant term.",
+      "dependencies": "Mathlib’s formal power series constructor turns the natural-indexed real coefficient function into a single series.",
+      "hypotheses": "The only index convention is the nonnegative integer range. The intended relation is evaluated in the formal power series ring.",
+      "nonvacuity": "The construction specifies all coefficients without a convergence condition, and in particular specifies the constant coefficient one.",
+      "quantifiers": "PowerSeries.mk assigns a coefficient to every natural degree and equality of power series applies to every coefficient.",
+      "scope_and_credit": "The zero start is recorded in the OEIS Offset section and the ordinary generating function is specified in its Formula section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypergeometric series each start with unit constant coefficient. The displayed even and odd contributions therefore start in degrees zero and one with coefficients one and twenty.",
+      "clause": "hypergeometric-representation",
+      "conclusion": "The mathematical object involved in the algebraicity assertion is the sum of both components. PowerSeries.mk names it using the original term definition.",
+      "definitions": "Both components use the argument scaled by nineteen thousand six hundred eighty-three over four times the square of the variable. The odd component also carries the factor twenty times the variable.",
+      "dependencies": "The target uses natural factorials and Gamma to define the coefficients. The hypergeometric formula is the representation stated in the OEIS entry.",
+      "hypotheses": "The displayed hypergeometric rows serve as the source representation of the coefficient-defined series. The frozen target defines that series directly.",
+      "nonvacuity": "Each lower parameter in the two displayed rows is positive, so the hypergeometric coefficients are defined at every nonnegative order.",
+      "quantifiers": "The two components in the source cover even and odd powers together. The target constructs their full series by using all natural degrees.",
+      "scope_and_credit": "Bala’s Formula paragraph displays this decomposition as the ordinary generating function and poses one algebraicity conjecture for the full sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonzero polynomial in the inner variable alone evaluates to a nonzero series because distinct formal powers have distinct degrees and the rational constants embed injectively.",
+      "clause": "algebraicity",
+      "conclusion": "A zero evaluation certifies the stated algebraicity over the rational function field. Clearing the finitely many coefficient denominators gives the reverse correspondence from a field polynomial relation.",
+      "definitions": "A polynomial whose coefficients are rational polynomials represents a bivariate rational polynomial. Evaluation sends the inner variable to the formal variable and the outer variable to the full series.",
+      "dependencies": "The target uses the canonical rational and real algebra maps, the formal variable, and polynomial evaluation in the real formal power series ring.",
+      "hypotheses": "The coefficients of the witness are rational and the witness is nonzero before substitution. Rational constants embed into the real formal power series ring.",
+      "nonvacuity": "The zero polynomial is explicitly excluded. A genuine witness supplies a polynomial relation in the series variable.",
+      "quantifiers": "The target requires one nonzero polynomial witness for the whole series. The resulting equality holds at every natural degree using that same witness.",
+      "scope_and_credit": "The Formula paragraph conjectures the positive algebraicity statement for the entire series. The sequence integrality and the prime power congruences occur in separate claims.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "14097942566eaff993888f73f503235799b43edcfd0841d0acc007d6c4ad69ba",
+  "repository": "lean4human/L4H-20261211-234511-EC24-BalaA347856GeneratingFunctionAlgebraicity",
+  "reviewer_operation": "site-review-Hqytv7DGTHnUOsHGvWyCfXW9kV19etgQgChiXeV6p84",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The heading, Offset, Comments and Formula of the archived OEIS entry determine the exact factorial ratio, Gamma convention, full range of indices and algebraicity conjecture. The frozen target defines the full series by those coefficients and asks for its nonzero rational polynomial relation. The displayed hypergeometric expression identifies this same series. The entry states integrality and supercongruences as two separate conjectures.",
+  "source_digest": "9fd560ffe299b8ceecf0e41a25a53a8bf47982f34156d907c64d3d47dab6abd7",
+  "target_id": "proposition"
+}

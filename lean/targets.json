@@ -24,6 +24,30 @@
           "value": "这个结论表明整个分数阶乘数列的普通生成函数属于有理函数域的某个代数扩张，涵盖偶数与奇数下标的贡献。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero is included with value one. The first odd coefficient is twenty. The formal identity compares every degree including degree zero.",
+        "correspondence": {
+          "conclusion": "There exists a nonzero bivariate rational polynomial whose substitution at the formal variable and the given full series is zero.",
+          "correspondence": "The natural-indexed coefficient function is embedded into a real formal series. First evaluating the inner polynomial variable at the formal variable and then the outer variable at the series expresses the rational polynomial relation.",
+          "definitions": "The entry heading defines the factorial ratio and the Comments section specifies the Gamma convention. The target takes the ordinary generating series of these coefficients.",
+          "hypotheses": "Indices are all nonnegative integers, as given by the zero offset and the original sequence description. The equality is an identity of formal power series.",
+          "reviewer": "site-review-Hqytv7DGTHnUOsHGvWyCfXW9kV19etgQgChiXeV6p84",
+          "scope": "The conjecture concerns the series of both even and odd terms. The source hypergeometric expression describes that series, while the target uses its defining coefficients.",
+          "source_statement": "Peter Bala’s OEIS entry A347856 conjectures in the Formula section that the full ordinary generating function is algebraic over the rational function field."
+        },
+        "dependencies": "The target uses Mathlib for real Gamma, factorials, formal power series and polynomial evaluation. The interlacing criterion is bibliographic background.",
+        "domains": "The coefficients of the witness are rational, the coefficient construction takes natural indices and real Gamma values, and substitution takes values in real formal power series.",
+        "evidence": {
+          "audit_sha256": "b7d9332c3357f42a007290647639896911eab70323cb448316b736b7a48b456b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "14097942566eaff993888f73f503235799b43edcfd0841d0acc007d6c4ad69ba"
+        },
+        "nonvacuity": "All denominators are positive at the stated indices. The witness polynomial is required to be nonzero, and a polynomial in the formal variable alone embeds injectively.",
+        "preparer": "site-publication-fedbb181ac18125bd90bed0056aaede7c09fc74e",
+        "reviewer": "site-review-Hqytv7DGTHnUOsHGvWyCfXW9kV19etgQgChiXeV6p84",
+        "source_sha256": "9fd560ffe299b8ceecf0e41a25a53a8bf47982f34156d907c64d3d47dab6abd7",
+        "target_digest": "7db0d53aedbda53e97a48821fb9dcbaba8cb3983b68717933652f561ed6c75c3"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "fedbb181ac18125bd90bed0056aaede7c09fc74e",
         "sha256": "9fd560ffe299b8ceecf0e41a25a53a8bf47982f34156d907c64d3d47dab6abd7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7db0d53aedbda53e97a48821fb9dcbaba8cb3983b68717933652f561ed6c75c3"
     }
   }

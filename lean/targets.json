@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-234511-EC24-BalaA347856GeneratingFunctionAlgebraicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 0$, define the fractional-factorial ratio $a(n)$ and its ordinary generating function $A(x)$ by the following formulas, where $\\Gamma$ is the Gamma function.\n\n$$\na(n)=\\frac{(6n)!}{(4n)!\\,n!}\\,\n\\frac{\\Gamma(1+n/2)}{\\Gamma(1+3n/2)},\\qquad\nA(x)=\\sum_{n=0}^{\\infty}a(n)x^n.\n$$\n\nThe OEIS entry gives the following hypergeometric expression for this generating function.\n\n$$\n\\begin{aligned}\nt&=\\frac{19683}{4}x^2,\\qquad\nA(x)=F_{\\mathrm{even}}(t)+20xF_{\\mathrm{odd}}(t),\\\\[4pt]\nF_{\\mathrm{even}}(t)\n&={}_6F_5\\!\\left(\\begin{matrix}\n\\tfrac{1}{12},\\tfrac{1}{6},\\tfrac{5}{12},\\tfrac{7}{12},\\tfrac{5}{6},\\tfrac{11}{12}\\\\\n\\tfrac{1}{8},\\tfrac{3}{8},\\tfrac{1}{2},\\tfrac{5}{8},\\tfrac{7}{8}\n\\end{matrix};\\,t\\right),\\\\[4pt]\nF_{\\mathrm{odd}}(t)\n&={}_6F_5\\!\\left(\\begin{matrix}\n\\tfrac{17}{12},\\tfrac{13}{12},\\tfrac{11}{12},\\tfrac{7}{12},\\tfrac{4}{3},\\tfrac{2}{3}\\\\\n\\tfrac{11}{8},\\tfrac{9}{8},\\tfrac{7}{8},\\tfrac{5}{8},\\tfrac{3}{2}\n\\end{matrix};\\,t\\right).\n\\end{aligned}\n$$\n\nProve Bala’s conjecture that the full series $A(x)$ is algebraic over $\\mathbb{Q}(x)$. Equivalently, prove that a nonzero rational-coefficient polynomial satisfies the formal power series identity below.\n\n$$\n\\exists\\,P(x,y)\\in\\mathbb{Q}[x,y]\\setminus\\{0\\}\n\\quad P(x,A(x))=0.\n$$",
+          "title": "Bala’s conjecture on the algebraicity of the ordinary generating function of OEIS A347856",
+          "value": "The result places the ordinary generating function of the entire fractional-factorial sequence in an algebraic extension of the rational function field. The same conclusion covers the contributions of even and odd indices."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 0$，按下式定义分数阶乘比 $a(n)$ 及其普通生成函数 $A(x)$，其中 $\\Gamma$ 为伽马函数。\n\n$$\na(n)=\\frac{(6n)!}{(4n)!\\,n!}\\,\n\\frac{\\Gamma(1+n/2)}{\\Gamma(1+3n/2)},\\qquad\nA(x)=\\sum_{n=0}^{\\infty}a(n)x^n.\n$$\n\nOEIS 条目给出了这个生成函数的下列超几何表达式。\n\n$$\n\\begin{aligned}\nt&=\\frac{19683}{4}x^2,\\qquad\nA(x)=F_{\\mathrm{even}}(t)+20xF_{\\mathrm{odd}}(t),\\\\[4pt]\nF_{\\mathrm{even}}(t)\n&={}_6F_5\\!\\left(\\begin{matrix}\n\\tfrac{1}{12},\\tfrac{1}{6},\\tfrac{5}{12},\\tfrac{7}{12},\\tfrac{5}{6},\\tfrac{11}{12}\\\\\n\\tfrac{1}{8},\\tfrac{3}{8},\\tfrac{1}{2},\\tfrac{5}{8},\\tfrac{7}{8}\n\\end{matrix};\\,t\\right),\\\\[4pt]\nF_{\\mathrm{odd}}(t)\n&={}_6F_5\\!\\left(\\begin{matrix}\n\\tfrac{17}{12},\\tfrac{13}{12},\\tfrac{11}{12},\\tfrac{7}{12},\\tfrac{4}{3},\\tfrac{2}{3}\\\\\n\\tfrac{11}{8},\\tfrac{9}{8},\\tfrac{7}{8},\\tfrac{5}{8},\\tfrac{3}{2}\n\\end{matrix};\\,t\\right).\n\\end{aligned}\n$$\n\n证明 Bala 的猜想，即完整级数 $A(x)$ 在有理函数域 $\\mathbb{Q}(x)$ 上代数。等价地，证明存在一个非零的有理系数多项式，使下列形式幂级数恒等式成立。\n\n$$\n\\exists\\,P(x,y)\\in\\mathbb{Q}[x,y]\\setminus\\{0\\}\n\\quad P(x,A(x))=0.\n$$",
+          "title": "Bala 关于 OEIS A347856 普通生成函数代数性的猜想",
+          "value": "这个结论表明整个分数阶乘数列的普通生成函数属于有理函数域的某个代数扩张，涵盖偶数与奇数下标的贡献。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS entry A347856. The ordinary generating function paragraph in the Formula section.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala posed the conjecture. The algebraicity follows by applying the hypergeometric interlacing criterion of Frits Beukers and Gert Heckman to the two components displayed by Bala.",
+        "revision": "fedbb181ac18125bd90bed0056aaede7c09fc74e",
+        "sha256": "9fd560ffe299b8ceecf0e41a25a53a8bf47982f34156d907c64d3d47dab6abd7"
+      },
+      "state": "preparing",
+      "target_digest": "7db0d53aedbda53e97a48821fb9dcbaba8cb3983b68717933652f561ed6c75c3"
+    }
+  }
 }

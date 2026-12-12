@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 0$, define the fractional-factorial ratio $a(n)$ and its ordinary generating function $A(x)$ by the following formulas, where $\\Gamma$ is the Gamma function.\n\n$$\na(n)=\\frac{(6n)!}{(4n)!\\,n!}\\,\n\\frac{\\Gamma(1+n/2)}{\\Gamma(1+3n/2)},\\qquad\nA(x)=\\sum_{n=0}^{\\infty}a(n)x^n.\n$$",
+      "id": "gamma-coefficients",
+      "lean_fragment": "    PowerSeries.mk fun n : ℕ =>\n      (Nat.factorial (6 * n) : ℝ) / ((Nat.factorial (4 * n) : ℝ) * (Nat.factorial n : ℝ)) *\n        (Real.Gamma (1 + (n : ℝ) / 2) / Real.Gamma (1 + 3 * (n : ℝ) / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient index ranges over all nonnegative integers. The polynomial relation is an identity of formal power series.",
+      "id": "formal-series",
+      "lean_fragment": "  let A : PowerSeries ℝ :=\n    PowerSeries.mk fun n : ℕ =>\n      (Nat.factorial (6 * n) : ℝ) / ((Nat.factorial (4 * n) : ℝ) * (Nat.factorial n : ℝ)) *\n        (Real.Gamma (1 + (n : ℝ) / 2) / Real.Gamma (1 + 3 * (n : ℝ) / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The OEIS entry gives the following hypergeometric expression for this generating function.\n\n$$\n\\begin{aligned}\nt&=\\frac{19683}{4}x^2,\\qquad\nA(x)=F_{\\mathrm{even}}(t)+20xF_{\\mathrm{odd}}(t),\\\\[4pt]\nF_{\\mathrm{even}}(t)\n&={}_6F_5\\!\\left(\\begin{matrix}\n\\tfrac{1}{12},\\tfrac{1}{6},\\tfrac{5}{12},\\tfrac{7}{12},\\tfrac{5}{6},\\tfrac{11}{12}\\\\\n\\tfrac{1}{8},\\tfrac{3}{8},\\tfrac{1}{2},\\tfrac{5}{8},\\tfrac{7}{8}\n\\end{matrix};\\,t\\right),\\\\[4pt]\nF_{\\mathrm{odd}}(t)\n&={}_6F_5\\!\\left(\\begin{matrix}\n\\tfrac{17}{12},\\tfrac{13}{12},\\tfrac{11}{12},\\tfrac{7}{12},\\tfrac{4}{3},\\tfrac{2}{3}\\\\\n\\tfrac{11}{8},\\tfrac{9}{8},\\tfrac{7}{8},\\tfrac{5}{8},\\tfrac{3}{2}\n\\end{matrix};\\,t\\right).\n\\end{aligned}\n$$",
+      "id": "hypergeometric-representation",
+      "lean_fragment": "  let A : PowerSeries ℝ :=\n    PowerSeries.mk fun n : ℕ =>\n      (Nat.factorial (6 * n) : ℝ) / ((Nat.factorial (4 * n) : ℝ) * (Nat.factorial n : ℝ)) *\n        (Real.Gamma (1 + (n : ℝ) / 2) / Real.Gamma (1 + 3 * (n : ℝ) / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Bala’s conjecture that the full series $A(x)$ is algebraic over $\\mathbb{Q}(x)$. Equivalently, prove that a nonzero rational-coefficient polynomial satisfies the formal power series identity below.\n\n$$\n\\exists\\,P(x,y)\\in\\mathbb{Q}[x,y]\\setminus\\{0\\}\n\\quad P(x,A(x))=0.\n$$",
+      "id": "algebraicity",
+      "lean_fragment": "  let rationalConstants : ℚ →+* PowerSeries ℝ :=\n    (algebraMap ℝ (PowerSeries ℝ)).comp (algebraMap ℚ ℝ)\n  let substituteX : Polynomial ℚ →+* PowerSeries ℝ :=\n    Polynomial.eval₂RingHom rationalConstants PowerSeries.X\n  ∃ P : Polynomial (Polynomial ℚ), P ≠ 0 ∧ Polynomial.eval₂ substituteX A P = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fedbb181ac18125bd90bed0056aaede7c09fc74e",
+  "reading": {
+    "en": {
+      "contribution": "The target constructs the full formal power series from the original factorial ratio and asks for a nonzero rational polynomial relation satisfied by that series.",
+      "credit": "Peter Bala is credited for the OEIS conjecture. Frits Beukers and Gert Heckman are credited for the general interlacing criterion cited in the background.",
+      "motivation": "Peter Bala’s sequence extends an even-index factorial ratio through the Gamma function. Bala asked whether the ordinary generating function of all its terms is algebraic over the rational function field.",
+      "statement": "For every integer $n\\ge 0$, define the fractional-factorial ratio $a(n)$ and its ordinary generating function $A(x)$ by the following formulas, where $\\Gamma$ is the Gamma function.\n\n$$\na(n)=\\frac{(6n)!}{(4n)!\\,n!}\\,\n\\frac{\\Gamma(1+n/2)}{\\Gamma(1+3n/2)},\\qquad\nA(x)=\\sum_{n=0}^{\\infty}a(n)x^n.\n$$\n\nThe OEIS entry gives the following hypergeometric expression for this generating function.\n\n$$\n\\begin{aligned}\nt&=\\frac{19683}{4}x^2,\\qquad\nA(x)=F_{\\mathrm{even}}(t)+20xF_{\\mathrm{odd}}(t),\\\\[4pt]\nF_{\\mathrm{even}}(t)\n&={}_6F_5\\!\\left(\\begin{matrix}\n\\tfrac{1}{12},\\tfrac{1}{6},\\tfrac{5}{12},\\tfrac{7}{12},\\tfrac{5}{6},\\tfrac{11}{12}\\\\\n\\tfrac{1}{8},\\tfrac{3}{8},\\tfrac{1}{2},\\tfrac{5}{8},\\tfrac{7}{8}\n\\end{matrix};\\,t\\right),\\\\[4pt]\nF_{\\mathrm{odd}}(t)\n&={}_6F_5\\!\\left(\\begin{matrix}\n\\tfrac{17}{12},\\tfrac{13}{12},\\tfrac{11}{12},\\tfrac{7}{12},\\tfrac{4}{3},\\tfrac{2}{3}\\\\\n\\tfrac{11}{8},\\tfrac{9}{8},\\tfrac{7}{8},\\tfrac{5}{8},\\tfrac{3}{2}\n\\end{matrix};\\,t\\right).\n\\end{aligned}\n$$\n\nProve Bala’s conjecture that the full series $A(x)$ is algebraic over $\\mathbb{Q}(x)$. Equivalently, prove that a nonzero rational-coefficient polynomial satisfies the formal power series identity below.\n\n$$\n\\exists\\,P(x,y)\\in\\mathbb{Q}[x,y]\\setminus\\{0\\}\n\\quad P(x,A(x))=0.\n$$",
+      "title": "Bala’s conjecture on the algebraicity of the ordinary generating function of OEIS A347856"
+    },
+    "zh": {
+      "contribution": "形式化按原阶乘比构造完整的形式幂级数，要求存在一个在该级数处成立的非零有理系数多项式关系。",
+      "credit": "原猜想归于 Peter Bala。背景引文中的一般超几何交错判据归于 Frits Beukers 和 Gert Heckman。",
+      "motivation": "Peter Bala 用伽马函数定义分数阶乘，将偶数下标的阶乘比延拓为完整数列。他猜想全数列的普通生成函数在有理函数域上代数。",
+      "statement": "对每个整数 $n\\ge 0$，按下式定义分数阶乘比 $a(n)$ 及其普通生成函数 $A(x)$，其中 $\\Gamma$ 为伽马函数。\n\n$$\na(n)=\\frac{(6n)!}{(4n)!\\,n!}\\,\n\\frac{\\Gamma(1+n/2)}{\\Gamma(1+3n/2)},\\qquad\nA(x)=\\sum_{n=0}^{\\infty}a(n)x^n.\n$$\n\nOEIS 条目给出了这个生成函数的下列超几何表达式。\n\n$$\n\\begin{aligned}\nt&=\\frac{19683}{4}x^2,\\qquad\nA(x)=F_{\\mathrm{even}}(t)+20xF_{\\mathrm{odd}}(t),\\\\[4pt]\nF_{\\mathrm{even}}(t)\n&={}_6F_5\\!\\left(\\begin{matrix}\n\\tfrac{1}{12},\\tfrac{1}{6},\\tfrac{5}{12},\\tfrac{7}{12},\\tfrac{5}{6},\\tfrac{11}{12}\\\\\n\\tfrac{1}{8},\\tfrac{3}{8},\\tfrac{1}{2},\\tfrac{5}{8},\\tfrac{7}{8}\n\\end{matrix};\\,t\\right),\\\\[4pt]\nF_{\\mathrm{odd}}(t)\n&={}_6F_5\\!\\left(\\begin{matrix}\n\\tfrac{17}{12},\\tfrac{13}{12},\\tfrac{11}{12},\\tfrac{7}{12},\\tfrac{4}{3},\\tfrac{2}{3}\\\\\n\\tfrac{11}{8},\\tfrac{9}{8},\\tfrac{7}{8},\\tfrac{5}{8},\\tfrac{3}{2}\n\\end{matrix};\\,t\\right).\n\\end{aligned}\n$$\n\n证明 Bala 的猜想，即完整级数 $A(x)$ 在有理函数域 $\\mathbb{Q}(x)$ 上代数。等价地，证明存在一个非零的有理系数多项式，使下列形式幂级数恒等式成立。\n\n$$\n\\exists\\,P(x,y)\\in\\mathbb{Q}[x,y]\\setminus\\{0\\}\n\\quad P(x,A(x))=0.\n$$",
+      "title": "Bala 关于 OEIS A347856 普通生成函数代数性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-234511-EC24-BalaA347856GeneratingFunctionAlgebraicity",
+  "review_scope": {
+    "boundary_cases": "Index zero is included with value one. The first odd coefficient is twenty. The formal identity compares every degree including degree zero.",
+    "correspondence": {
+      "conclusion": "There exists a nonzero bivariate rational polynomial whose substitution at the formal variable and the given full series is zero.",
+      "correspondence": "The natural-indexed coefficient function is embedded into a real formal series. First evaluating the inner polynomial variable at the formal variable and then the outer variable at the series expresses the rational polynomial relation.",
+      "definitions": "The entry heading defines the factorial ratio and the Comments section specifies the Gamma convention. The target takes the ordinary generating series of these coefficients.",
+      "hypotheses": "Indices are all nonnegative integers, as given by the zero offset and the original sequence description. The equality is an identity of formal power series.",
+      "reviewer": "site-review-Hqytv7DGTHnUOsHGvWyCfXW9kV19etgQgChiXeV6p84",
+      "scope": "The conjecture concerns the series of both even and odd terms. The source hypergeometric expression describes that series, while the target uses its defining coefficients.",
+      "source_statement": "Peter Bala’s OEIS entry A347856 conjectures in the Formula section that the full ordinary generating function is algebraic over the rational function field."
+    },
+    "dependencies": "The target uses Mathlib for real Gamma, factorials, formal power series and polynomial evaluation. The interlacing criterion is bibliographic background.",
+    "domains": "The coefficients of the witness are rational, the coefficient construction takes natural indices and real Gamma values, and substitution takes values in real formal power series.",
+    "nonvacuity": "All denominators are positive at the stated indices. The witness polynomial is required to be nonzero, and a polynomial in the formal variable alone embeds injectively.",
+    "preparer": "site-publication-fedbb181ac18125bd90bed0056aaede7c09fc74e",
+    "reviewer": "site-review-Hqytv7DGTHnUOsHGvWyCfXW9kV19etgQgChiXeV6p84",
+    "source_sha256": "9fd560ffe299b8ceecf0e41a25a53a8bf47982f34156d907c64d3d47dab6abd7",
+    "target_digest": "7db0d53aedbda53e97a48821fb9dcbaba8cb3983b68717933652f561ed6c75c3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS entry A347856. The ordinary generating function paragraph in the Formula section.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the conjecture. The algebraicity follows by applying the hypergeometric interlacing criterion of Frits Beukers and Gert Heckman to the two components displayed by Bala.",
+    "revision": "fedbb181ac18125bd90bed0056aaede7c09fc74e",
+    "sha256": "9fd560ffe299b8ceecf0e41a25a53a8bf47982f34156d907c64d3d47dab6abd7"
+  },
+  "source_digest": "9fd560ffe299b8ceecf0e41a25a53a8bf47982f34156d907c64d3d47dab6abd7",
+  "sources": {
+    "README.md": {
+      "sha256": "9fd560ffe299b8ceecf0e41a25a53a8bf47982f34156d907c64d3d47dab6abd7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let A : PowerSeries ℝ :=\n    PowerSeries.mk fun n : ℕ =>\n      (Nat.factorial (6 * n) : ℝ) / ((Nat.factorial (4 * n) : ℝ) * (Nat.factorial n : ℝ)) *\n        (Real.Gamma (1 + (n : ℝ) / 2) / Real.Gamma (1 + 3 * (n : ℝ) / 2))\n  let rationalConstants : ℚ →+* PowerSeries ℝ :=\n    (algebraMap ℝ (PowerSeries ℝ)).comp (algebraMap ℚ ℝ)\n  let substituteX : Polynomial ℚ →+* PowerSeries ℝ :=\n    Polynomial.eval₂RingHom rationalConstants PowerSeries.X\n  ∃ P : Polynomial (Polynomial ℚ), P ≠ 0 ∧ Polynomial.eval₂ substituteX A P = 0\n",
+    "state": "preparing",
+    "target_digest": "7db0d53aedbda53e97a48821fb9dcbaba8cb3983b68717933652f561ed6c75c3"
+  },
+  "target_id": "proposition"
+}
